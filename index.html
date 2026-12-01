@@ -2103,5 +2103,23 @@ async function submitForm(e){
   btn.disabled=false;btn.style.opacity='1';
 }
 </script>
+   <script>
+/* 返回键 + 每页独立网址（#about、#services…） */
+(function(){
+  const valid=['home','about','services','faq','contact'];
+  const _go=go;
+  window.go=function(id){
+    _go(id);
+    const h=id==='home'?'':'#'+id;
+    if(location.hash!==h) history.pushState(null,'',h||location.pathname);
+  };
+  function fromHash(){
+    const id=(location.hash||'').slice(1)||'home';
+    if(valid.includes(id) && id!==cur) _go(id);
+  }
+  window.addEventListener('popstate',fromHash);
+  window.addEventListener('DOMContentLoaded',fromHash);
+})();
+</script>
 </body>
 </html>
